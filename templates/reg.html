@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Online Food Delivery Website</title>
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.ico') }}" type="image/x-icon">
+    <!-- Fontawesome CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/font-awesome/css/font-awesome.css') }}">
+    <!-- Hover CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hover-min.css') }}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation Section Start -->
+    <header class="navbar">
+        <nav id="site-top-nav" class="navbar-menu navbar-fixed-top">
+            <div class="container">
+                <!-- logo -->
+                <div class="logo">
+                    <a href="{{ url_for('home') }}" title="Logo">
+                        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="img-responsive">
+                    </a>
+                </div>
+                <!-- Main Menu -->
+                <div class="menu text-right">
+                    <ul>
+                        <li><a class="hvr-underline-from-center" href="{{ url_for('home') }}">Home</a></li>
+                        <li><a class="hvr-underline-from-center" href="{{ url_for('categories_page') }}">Categories</a></li>
+                        <li><a class="hvr-underline-from-center" href="{{ url_for('foods_page') }}">Foods</a></li>
+                        <li><a class="hvr-underline-from-center" href="{{ url_for('order_page') }}">Order</a></li>
+                       
+                        <li><a class="hvr-underline-from-center" href="{{ url_for('contact_page') }}">Contact</a></li>
+                        <li>
+                            {% if 'user_id' in session %}
+                                <a class="hvr-underline-from-center" href="{{ url_for('logout') }}">Logout</a>
+                            {% else %}
+                                <a class="hvr-underline-from-center" href="{{ url_for('login_page') }}">Login</a>
+                            {% endif %}
+                        </li>
+                        <li>
+                            <a id="shopping-cart" class="shopping-cart" href="{{ url_for('order_page') }}">
+                                <i class="fa fa-cart-arrow-down"></i>
+                                <span class="badge">{{ cart_count if cart_count else 0 }}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Navigation Section End -->
+
+    <!-- Registration Section Start -->
+    <section class="login">
+        <div class="container">
+            <h2 class="text-center">Register</h2>
+            <div class="heading-border"></div>
+
+            <form id="registerForm" class="form">
+                <fieldset>
+                    <legend>Register</legend>
+                    <p class="label">Full Name</p>
+                    <input type="text" id="regName" name="name" placeholder="Enter your full name..." required>
+                    <p class="label">Email</p>
+                    <input type="email" id="regEmail" name="email" placeholder="Enter your email..." required>
+                    <p class="label">Password</p>
+                    <input type="password" id="regPassword" name="password" placeholder="Enter your password..." required>
+                    <p class="label">Confirm Password</p>
+                    <input type="password" id="regConfirm" name="confirm_password" placeholder="Confirm your password..." required>
+                    <input type="submit" value="Register" class="btn-primary">
+                    <p class="text-center" style="margin:15px;">
+                        Already have an account? <a href="{{ url_for('login_page') }}">Login</a>
+                    </p>
+                </fieldset>
+            </form>
+        </div>
+    </section>
+    <!-- Registration Section End -->
+
+    <!-- Footer Section Start -->
+    <section class="footer">
+        <div class="container">
+            <div class="grid-3">
+                <div class="text-center">
+                    <h3>About Us</h3><br>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat officia, temporibus expedita dicta eligendi harum architecto fugiat sint, laudantium omnis animi. Voluptas praesentium maiores minima pariatur necessitatibus consequuntur, similique assumenda.</p>
+                </div>
+                <div class="texr-center">
+                    <h3>Site Map</h3><br>
+                    <div class="site-links">
+                        <a href="{{ url_for('categories_page') }}">Categories</a>
+                        <a href="{{ url_for('foods_page') }}">Foods</a>
+                        <a href="{{ url_for('order_page') }}">Order</a>
+                        <a href="{{ url_for('contact_page') }}">Contact</a>
+                        <a href="{{ url_for('login_page') }}">Login</a>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <h3>Social Links</h3><br>
+                    <div class="social">
+                        <ul>
+                            <li><a href="#"><img src="https://img.icons8.com/color/48/null/facebook-new.png"/></a></li>
+                            <li><a href="#"><img src="https://img.icons8.com/fluency/48/null/instagram-new.png"/></a></li>
+                            <li><a href="#"><img src="https://img.icons8.com/color/48/null/twitter--v1.png"/></a></li>
+                            <li><a href="#"><img src="https://img.icons8.com/color/48/null/linkedin-circled--v1.png"/></a></li>
+                            <li><a href="#"><img src="https://img.icons8.com/color/48/null/youtube-play.png"/></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer Section End -->
+
+    <!-- Copyright Section start -->
+    <section class="copyright">
+        <div class="container text-center">
+            <p>All rights reserved. Design By <a href="#">Code Arcade</a></p>
+        </div>
+        <a id="back-to-top" class="btn-primary">
+            <i class="fa fa-angle-double-up"></i>
+        </a>
+    </section>
+    <!-- Copyright Section End -->
+
+    <!-- JQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <!-- Jquery UI -->
+    <script src="https://code.jquery.com/ui/1.13.0/jquery-ui.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/custom.js') }}"></script>
+
+    <script>
+    document.getElementById("registerForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const name = document.getElementById("regName").value;
+        const email = document.getElementById("regEmail").value;
+        const password = document.getElementById("regPassword").value;
+        const confirm_password = document.getElementById("regConfirm").value;
+
+        const res = await fetch("{{ url_for('register') }}", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({name, email, password, confirm_password})
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+            alert("Registration successful, please login.");
+            window.location.href = "{{ url_for('login_page') }}";
+        } else {
+            alert("Registration failed: " + data.error);
+        }
+    });
+    </script>
+
+</body>
+</html>

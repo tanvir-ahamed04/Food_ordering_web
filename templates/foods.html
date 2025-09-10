@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Delivery</title>
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.ico') }}" type="image/x-icon">
+    <!-- Fontawesome CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/font-awesome/css/font-awesome.css') }}">
+    <!-- Hover CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hover-min.css') }}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <nav id="site-top-nav" class="navbar-menu navbar-fixed-top">
+            <div class="container">
+                <div class="logo">
+                    <a href="{{ url_for('home') }}">
+                        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="img-responsive">
+                    </a>
+                </div>
+                <div class="menu text-right">
+                    <ul>
+                        <li><a href="{{ url_for('home') }}">Home</a></li>
+                        <li><a href="{{ url_for('categories_page') }}">Categories</a></li>
+                        <li><a href="{{ url_for('foods_page') }}">Foods</a></li>
+                        <li><a href="{{ url_for('order_page') }}">Order</a></li>
+                        <li><a href="{{ url_for('contact_page') }}">Contact</a></li>
+
+                         {% if session.get('role') == 'admin' %}
+    <li><a href="{{ url_for('create_food') }}">Create Food</a></li>
+    {% endif %}
+    
+                        <li>
+                          {% if 'user_id' in session %}
+                                <a class="hvr-underline-from-center" href="{{ url_for('logout_page') }}">Logout</a>
+                            {% else %}
+                                <a class="hvr-underline-from-center" href="{{ url_for('login_page') }}">Login</a>
+                            {% endif %}
+                        </li>
+                        <li>
+                            <a href="{{ url_for('order_page') }}" class="shopping-cart">
+                                <i class="fa fa-cart-arrow-down"></i>
+                                <span class="badge" id="cart-count">{{ cart_count if cart_count else 0 }}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Food Search -->
+    <section class="food-search text-center">
+        <div class="container">
+            <form action="{{ url_for('foods_page') }}" method="GET">
+                <input type="search" name="q" placeholder="Search for food..." required>
+                <input type="submit" value="Search" class="btn-primary">
+            </form>
+        </div>
+    </section>
+
+    <!-- Foods Section -->
+    <section class="food-menu">
+        <div class="container">
+            <h2 class="text-center">Food Menu</h2>
+            <div class="heading-border"></div>
+            <div class="grid-2" id="food-list">
+                {% for food in foods %}
+                <div class="food-menu-box">
+                    <div class="food-menu-img">
+                        <img src="{{ url_for('static', filename=food.image) }}" alt="{{ food.name }}" class="img-responsive img-curve">
+                    </div>
+                    <div class="food-menu-desc">
+                        <h4>{{ food.name }}</h4>
+                        <p class="food-price">${{ food.price }}</p>
+                        <p class="food-details">{{ food.description }}</p>
+                        <div class="add-to-cart">
+                            <input type="number" min="1" value="1" id="qty-{{ food.id }}">
+                            <button class="btn-primary add-cart-btn" data-id="{{ food.id }}">Add To Cart</button>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-center">No food items found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer">
+        <div class="container">
+            <div class="grid-3">
+                <div class="text-center">
+                    <h3>About Us</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                </div>
+                <div class="text-center">
+                    <h3>Site Map</h3>
+                    <div class="site-links">
+                        <a href="{{ url_for('categories_page') }}">Categories</a>
+                        <a href="{{ url_for('foods_page') }}">Foods</a>
+                        <a href="{{ url_for('order_page') }}">Order</a>
+                        <a href="{{ url_for('contact_page') }}">Contact</a>
+                        <a href="{{ url_for('login_page') }}">Login</a>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <h3>Social Links</h3>
+                    <ul class="social">
+                        <li><a href="#"><img src="https://img.icons8.com/color/48/null/facebook-new.png"/></a></li>
+                        <li><a href="#"><img src="https://img.icons8.com/fluency/48/null/instagram-new.png"/></a></li>
+                        <li><a href="#"><img src="https://img.icons8.com/color/48/null/twitter--v1.png"/></a></li>
+                        <li><a href="#"><img src="https://img.icons8.com/color/48/null/linkedin-circled--v1.png"/></a></li>
+                        <li><a href="#"><img src="https://img.icons8.com/color/48/null/youtube-play.png"/></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="copyright">
+        <div class="container text-center">
+            <p>All rights reserved. Design By <a href="#">Code Arcade</a></p>
+        </div>
+        <a id="back-to-top" class="btn-primary"><i class="fa fa-angle-double-up"></i></a>
+    </section>
+
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script>
+        // Add to cart via AJAX
+        $(".add-cart-btn").click(async function() {
+            const foodId = $(this).data("id");
+            const qty = parseInt($("#qty-" + foodId).val()) || 1;
+
+            const res = await fetch("/api/cart", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                credentials: "include",
+                body: JSON.stringify({food_id: foodId, quantity: qty})
+            });
+
+            const data = await res.json();
+            if(res.ok) {
+                alert(data.message);
+                let count = parseInt($("#cart-count").text()) + qty;
+                $("#cart-count").text(count);
+            } else {
+                alert(data.error || "Failed to add to cart");
+            }
+        });
+
+        // Logout via AJAX
+        $("#logout-btn").click(async function(e) {
+            e.preventDefault();
+            const res = await fetch("/api/auth/logout", {method:"POST", credentials:"include"});
+            if(res.ok) location.reload();
+        });
+    </script>
+</body>
+</html>
